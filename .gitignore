@@ -1,18 +1,46 @@
-# Build and Release Folders
-bin-debug/
-bin-release/
-[Oo]bj/
-[Bb]in/
+import pyautogui
+import time
+import urllib.request
+import os
 
-# Other files and folders
-.settings/
 
-# Executables
-*.swf
-*.air
-*.ipa
-*.apk
+os.system("")
 
-# Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
-# should NOT be excluded as they contain compiler settings and other important
-# information for Eclipse / Flash Builder.
+print("\033[92m", end="")
+
+
+from art import text2art
+
+titulo = text2art("Password.Revenge")
+print(titulo)
+
+
+
+print("PASSWORDCRAKCER ULTIMATE!THIS CAN GET A LONG TIME TO GUESS THE PASSWORD!")
+
+
+url = "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Passwords/Cracked-Hashes/milw0rm-dictionary.txt"
+dados = urllib.request.urlopen(url).read().decode("utf-8")
+
+palavras = [linha.strip() for linha in dados.splitlines() if linha.strip()]
+total = len(palavras)
+
+print(f"Total number of words loaded: {total}")
+print("Starting in 10 seconds...")
+time.sleep(10)
+
+for attempt, texto in enumerate(palavras, start=1):
+    print(f"[ATTEMPT {attempt}/{total}] Testando: {texto}")
+
+    pyautogui.write(texto, interval=0.05)
+    pyautogui.press("enter")
+
+    time.sleep(0)
+
+    
+    pyautogui.hotkey("ctrl", "a")
+    pyautogui.press("backspace")
+
+    time.sleep(0)
+
+print("Fim da lista.")
